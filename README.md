@@ -1,16 +1,47 @@
-# React + Vite
+# 📍 Location Selector
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive React application built with **Vite**, allowing users to dynamically select a **Country**, then a **State**, and finally a **City** based on real-time API data.
 
-Currently, two official plugins are available:
+This app demonstrates cascading dropdowns — where each selection (Country → State → City) dynamically updates based on user input — using public APIs from [Location API](https://location-selector.labs.crio.do).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+✅ Fetches live data from REST APIs (Countries → States → Cities)  
+✅ Dynamic dropdowns that enable progressively  
+✅ Proper error handling and API abstraction  
+✅ Clean, modular component structure  
+✅ Styled using CSS Modules  
+✅ Built with **Vite + React** for performance
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🧩 Tech Stack
+
+- **React 18**
+- **Vite**
+- **CSS Modules**
+- **Fetch API** for data retrieval
+
+---
+
+## 🌐 API Endpoints
+
+### 🗺 Get All Countries
+
+```http
+GET https://location-selector.labs.crio.do/countries
+```
+
+### 🏛 Get States of a Specific Country
+
+```http
+GET https://location-selector.labs.crio.do/country={countryName}/states
+```
+
+### 🏙 Get Cities of a Specific State
+
+```http
+GET https://location-selector.labs.crio.do/country={countryName}/state={stateName}/cities
+```
